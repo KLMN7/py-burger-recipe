@@ -1,3 +1,4 @@
+from __future__ import annotations
 from abc import ABC, abstractmethod
 
 
@@ -7,7 +8,7 @@ class Validator(ABC):
         self.public_name = name
         self.protected_name = "_" + name
 
-    def __get__(self, instance: BurgerRecipe, owner: None) -> None:
+    def __get__(self, instance: BurgerRecipe, owner: type | None) -> None:
         if instance is None:
             return self
         return getattr(instance, self.protected_name)
@@ -33,7 +34,7 @@ class Number(Validator):
         if value < self.min_value or value > self.max_value:
             raise ValueError(f"Quantity should not be less than "
                              f"{self.min_value} and greater "
-                             f"than {self.max_value}")
+                             f"than {self.max_value}.")
 
 
 class OneOf(Validator):
