@@ -32,7 +32,8 @@ class Number(Validator):
             raise TypeError("Quantity should be integer.")
         if value < self.min_value or value > self.max_value:
             raise ValueError(f"Quantity should not be less than "
-                             f"{self.min_value} and greater than {self.max_value}")
+                             f"{self.min_value} and greater "
+                             f"than {self.max_value}")
 
 
 class OneOf(Validator):
@@ -47,14 +48,20 @@ class OneOf(Validator):
 
 class BurgerRecipe:
 
-    buns = Number(2, 3)
-    cheese = Number(0,2)
-    tomatoes = Number(0,3)
-    cutlets = Number(1,3)
-    eggs = Number(0,2)
+    buns = Number(2,  3)
+    cheese = Number(0, 2)
+    tomatoes = Number(0,  3)
+    cutlets = Number(1 ,3)
+    eggs = Number(0, 2)
     sauce = OneOf(("ketchup", "mayo", "burger"))
 
-    def __init__(self, buns: int, cheese: int, tomatoes: int, cutlets: int, eggs: int, sauce: str) -> None:
+    def __init__(self,
+                 buns: int,
+                 cheese: int,
+                 tomatoes: int,
+                 cutlets: int,
+                 eggs: int,
+                 sauce: str) -> None:
         self.buns = buns
         self.cheese = cheese
         self.tomatoes = tomatoes
